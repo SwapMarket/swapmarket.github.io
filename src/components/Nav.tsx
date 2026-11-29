@@ -71,12 +71,12 @@ const Nav = (props: { network: string; isPro?: boolean }) => {
                     <A href="/history" onClick={() => setHamburger(false)}>
                         {t("history")}
                     </A>
-                    <Show when={config.tetherUrl}>
+                    <Show when={config.stablecoinsSite}>
                         {/* Another site on the same origin: rel="external" keeps the router from handling it as one of this app's pages. */}
                         <a
                             class="external"
                             rel="external"
-                            href={siteUrl("liq2sol")}
+                            href={siteUrl(config.stablecoinsSite)}
                             onClick={() => setHamburger(false)}>
                             {t("tether")}
                             {/* Floated right, so the first is the rightmost: Tether, then USDC. */}
