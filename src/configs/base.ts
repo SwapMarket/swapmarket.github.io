@@ -63,6 +63,9 @@ export type Config = {
     torUrl?: string;
 } & typeof defaults;
 
+// Where SwapMarket's sites are on GitHub Pages: this app at the root, the others under /<name>/ (src/utils/sites.ts)
+const pagesUrl = "https://swapmarket.github.io/";
+
 const defaults = {
     // Disables API endpoints that create cooperative signatures for claim
     // and refund transactions
@@ -78,15 +81,21 @@ const defaults = {
     discordUrl: "",
     githubUrl: "https://github.com/SwapMarket",
     repoUrl: "https://github.com/SwapMarket/swapmarket.github.io",
-    docsUrl: "https://swapmarket.github.io/docs/",
-    tetherUrl: "https://swapmarket.github.io/liq2sol",
+    docsUrl: `${pagesUrl}docs/`,
+    pagesUrl,
+    // SwapMarket's Nostr key, which its nsites are published under: <npub>.<gateway> for this app, and
+    // <the key in base36><name>.<gateway> for the others
+    npub: "npub1xhklzztd83v34zsf9da2gvfrctj5wcsvsx09er9v26jy7r0uq8yq4vme7d",
+    nsiteKey36: "1cdzwdkc0uepk5ll8mhpcbyw3xh8gakldbfdq8fphhqnv503bc",
+    // The site the Stablecoins menu item opens; empty hides the item
+    stablecoinsSite: "liq2any",
     // The gateway the footer's Nsite link uses for this app's copy on Nostr (src/utils/sites.ts). nsite.lol never picked up a later
     // manifest of a site it had served, while nwb.tf showed each within minutes (2026-11-19).
     nsiteGateway: "nwb.tf",
     partnerUrl: "https://partner.boltz.exchange",
     nostrUrl: "https://iris.to/swapmarket",
     statusUrl: "https://status.boltz.exchange",
-    testnetUrl: "https://swapmarket.github.io/testnet/",
+    testnetUrl: `${pagesUrl}testnet/`,
     regtestUrl: "https://github.com/BoltzExchange/regtest/",
     email: "swapmarket.wizard996@passinbox.com",
     dnsOverHttps: "https://1.1.1.1/dns-query",
